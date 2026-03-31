@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="शतरंज खेलें online free - Chess game in Hindi. Mobile और Computer दोनों पर खेलें।">
+<meta name="keywords" content="शतरंज, chess game, chess online free, chess hindi, शतरंज खेलें">
+<title>शतरंज - Free Online Chess Game | Chess in Hindi</title>
+
+<!-- ✅ ADSENSE CODE यहाँ लगाएं - Approve होने के बाद -->
+<!-- 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f0a05;
+    --wood-dark: #1c0e04;
+    --wood-mid: #3a1e08;
+    --gold: #c8a050;
+    --text: #e8d5b0;
+    --text-muted: #a08060;
+    --accent: #c8a050;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh; }
+
+  /* NAV */
+  nav { background: var(--wood-dark); border-bottom: 1px solid #3a2010; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 52px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 20px; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* AD BANNER TOP */
+  .ad-top { background: #1a1005; border-top: 1px solid #2a1808; border-bottom: 1px solid #2a1808; text-align: center; padding: 8px; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+  .ad-placeholder { color: #3a2a10; font-size: 12px; border: 1px dashed #2a1808; padding: 10px 20px; border-radius: 4px; }
+
+  /* MAIN LAYOUT */
+  .main { display: flex; gap: 16px; padding: 16px; max-width: 1100px; margin: 0 auto; align-items: flex-start; }
+  .left-col { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 12px; }
+  .center-col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .right-col { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* AD SIDEBAR */
+  .ad-side { background: #1a1005; border: 1px dashed #2a1808; border-radius: 8px; min-height: 250px; display: flex; align-items: center; justify-content: center; color: #3a2a10; font-size: 12px; text-align: center; padding: 10px; }
+
+  /* STATUS */
+  #status-bar { font-size: 16px; font-weight: 600; color: var(--gold); text-align: center; min-height: 24px; letter-spacing: 0.5px; }
+  #captured-bar { font-size: 12px; color: var(--text-muted); text-align: center; min-height: 16px; }
+
+  /* BOARD */
+  #outer { background: #1c0e05; border-radius: 10px; padding: 10px; border: 1px solid #5a3010; }
+  #border-frame { background: #3a1e08; border-radius: 6px; padding: 4px; }
+  #scene { position: relative; }
+  #scene canvas { position: absolute; top: 0; left: 0; }
+
+  /* CONTROLS */
+  .controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+  .btn { background: var(--wood-mid); color: var(--gold); border: 1px solid #5a3010; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: background 0.2s; }
+  .btn:hover { background: #5a3010; }
+  .btn-primary { background: #5a3010; border-color: var(--gold); }
+
+  /* SIDEBAR CARDS */
+  .side-card { background: #1a1005; border: 1px solid #2a1808; border-radius: 10px; padding: 12px 14px; }
+  .side-card h3 { font-size: 13px; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
+  .side-card p, .side-card li { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+  .side-card ul { padding-left: 14px; }
+  .move-list { max-height: 180px; overflow-y: auto; }
+  .move-item { font-size: 12px; color: var(--text-muted); padding: 2px 0; border-bottom: 1px solid #2a1808; }
+
+  /* PROMO MODAL */
+  #promo-overlay { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.7); z-index: 20; align-items: center; justify-content: center; border-radius: 6px; }
+  #promo-overlay.show { display: flex; }
+  #promo-box { background: #2a1506; border: 1px solid #8b6020; border-radius: 10px; padding: 16px 20px; text-align: center; }
+  #promo-box p { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+  #promo-choices { display: flex; gap: 8px; justify-content: center; }
+  .pc { font-size: 36px; cursor: pointer; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(200,160,60,0.4); }
+  .pc:hover { background: rgba(255,255,255,0.2); }
+
+  /* AD BOTTOM */
+  .ad-bottom { background: #1a1005; border-top: 1px solid #2a1808; border-bottom: 1px solid #2a1808; text-align: center; padding: 10px; min-height: 90px; display: flex; align-items: center; justify-content: center; margin-top: 20px; }
+
+  /* FOOTER */
+  footer { background: var(--wood-dark); border-top: 1px solid #3a2010; padding: 20px; text-align: center; margin-top: 20px; }
+  footer a { color: var(--text-muted); text-decoration: none; margin: 0 10px; font-size: 13px; }
+  footer a:hover { color: var(--gold); }
+  footer p { color: #3a2a10; font-size: 12px; margin-top: 8px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .main { flex-direction: column; align-items: center; padding: 10px 8px; }
+    .left-col, .right-col { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .ad-side { min-height: 90px; width: 100%; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">♛ शतरंज</div>
+  <div class="nav-links">
+    <a href="index.html">खेलें</a>
+    <a href="rules.html">नियम</a>
+    <a href="about.html">हमारे बारे में</a>
+    <a href="contact.html">संपर्क</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</nav>
+
+<!-- TOP AD BANNER -->
+<div class="ad-top">
+  <!-- ✅ AdSense Banner Ad यहाँ लगाएं -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+  <div class="ad-placeholder">[ AdSense Banner Ad — 728×90 ]</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="left-col">
+    <!-- ✅ AdSense Sidebar Ad -->
+    <div class="ad-side">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX" data-ad-format="auto"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+      [ AdSense<br>Sidebar Ad<br>300×250 ]
+    </div>
+
+    <div class="side-card">
+      <h3>♟ चाल की जानकारी</h3>
+      <p id="hint-text">कोई मोहरा चुनें</p>
+    </div>
+
+    <div class="side-card">
+      <h3>📜 चालों का इतिहास</h3>
+      <div class="move-list" id="move-list">
+        <div class="move-item" style="color:#3a2a10;">कोई चाल नहीं</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER: CHESS BOARD -->
+  <div class="center-col">
+    <div id="status-bar">White's turn — सफेद की बारी</div>
+    <div id="captured-bar"></div>
+    <div id="outer">
+      <div id="border-frame">
+        <div id="scene">
+          <canvas id="cBg"></canvas>
+          <canvas id="cBoard"></canvas>
+          <canvas id="cPieces"></canvas>
+          <canvas id="cUI"></canvas>
+          <div id="promo-overlay">
+            <div id="promo-box">
+              <p>प्रमोशन चुनें</p>
+              <div id="promo-choices"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="newGame()">🔄 नया खेल</button>
+      <button class="btn" onclick="flipBoard()">🔃 बोर्ड पलटें</button>
+      <button class="btn" onclick="undoMove()">↩ वापस</button>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="right-col">
+    <!-- ✅ AdSense Sidebar Ad -->
+    <div class="ad-side">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX" data-ad-format="auto"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+      [ AdSense<br>Sidebar Ad<br>300×250 ]
+    </div>
+
+    <div class="side-card">
+      <h3>📖 मोहरों की ताकत</h3>
+      <ul>
+        <li>♛ रानी — सबसे ताकतवर (9 अंक)</li>
+        <li>♜ हाथी — सीधी चाल (5 अंक)</li>
+        <li>♝ ऊँट — तिरछी चाल (3 अंक)</li>
+        <li>♞ घोड़ा — L आकार (3 अंक)</li>
+        <li>♟ प्यादा — आगे बढ़े (1 अंक)</li>
+        <li>♚ राजा — रक्षा करें</li>
+      </ul>
+    </div>
+
+    <div class="side-card">
+      <h3>💡 टिप्स</h3>
+      <ul>
+        <li>शुरुआत में केंद्र को control करें</li>
+        <li>राजा को सुरक्षित रखें</li>
+        <li>मोहरे develop करें</li>
+        <li>रानी को जल्दी न निकालें</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM AD -->
+<div class="ad-bottom">
+  <!-- ✅ AdSense Bottom Banner -->
+  <!--
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  -->
+  <div class="ad-placeholder">[ AdSense Bottom Banner Ad — 728×90 ]</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html">खेलें</a>
+  <a href="rules.html">शतरंज के नियम</a>
+  <a href="about.html">हमारे बारे में</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="contact.html">संपर्क करें</a>
+  <p>© 2025 शतरंज Online. सभी अधिकार सुरक्षित।</p>
+</footer>
+
+<script>
+const UNI={wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
+const NAMES={K:'राजा',Q:'रानी',R:'हाथी',B:'ऊँट',N:'घोड़ा',P:'प्यादा'};
+const FILES='abcdefgh';
+let G,turn,sel,poss,lastMv,cast,ep,capW,capB,flipped=false,history=[],moveLog=[];
+
+function initG(){
+  G=Array(8).fill(null).map(()=>Array(8).fill(null));
+  ['R','N','B','Q','K','B','N','R'].forEach((p,c)=>{G[0][c]='b'+p;G[7][c]='w'+p;});
+  for(let c=0;c<8;c++){G[1][c]='bP';G[6][c]='wP';}
+  turn='w';sel=null;poss=[];lastMv=null;
+  cast={wK:true,wQ:true,bK:true,bQ:true};
+  ep=null;capW=[];capB=[];history=[];moveLog=[];
+  document.getElementById('move-list').innerHTML='<div class="move-item" style="color:#3a2a10;">कोई चाल नहीं</div>';
+  document.getElementById('hint-text').textContent='कोई मोहरा चुनें';
+}
+function cl(p){return p?p[0]:null;}
+function inB(r,c){return r>=0&&r<8&&c>=0&&c<8;}
+function kPos(color,b){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]===color+'K')return[r,c];return null;}
+function attacked(r,c,by,b){
+  b=b||G;
+  for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+    let rr=r+dr,cc=c+dc,d=1;
+    while(inB(rr,cc)){const p=b[rr][cc];if(p){if(cl(p)===by){const t=p[1];if(t==='Q')return true;if(d===1&&t==='K')return true;if(t==='R'&&(dr===0||dc===0))return true;if(t==='B'&&dr!==0&&dc!==0)return true;}break;}d++;rr+=dr;cc+=dc;}
+  }
+  for(const[dr,dc]of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){const rr=r+dr,cc=c+dc;if(inB(rr,cc)&&b[rr][cc]===by+'N')return true;}
+  const pd=by==='w'?1:-1;
+  for(const dc of[-1,1]){const rr=r+pd,cc=c+dc;if(inB(rr,cc)&&b[rr][cc]===by+'P')return true;}
+  return false;
+}
+function inCheck(color,b){b=b||G;const kp=kPos(color,b);return kp&&attacked(kp[0],kp[1],color==='w'?'b':'w',b);}
+function getMoves(r,c,b,e,cs){
+  b=b||G;e=e!==undefined?e:ep;cs=cs||cast;
+  const p=b[r][c];if(!p)return[];
+  const co=cl(p),opp=co==='w'?'b':'w';const mv=[];
+  const add=(rr,cc)=>{if(inB(rr,cc))mv.push([rr,cc]);};
+  if(p[1]==='P'){const d=co==='w'?-1:1,st=co==='w'?6:1;if(inB(r+d,c)&&!b[r+d][c]){add(r+d,c);if(r===st&&!b[r+2*d][c])add(r+2*d,c);}for(const dc of[-1,1]){if(inB(r+d,c+dc)){if(cl(b[r+d][c+dc])===opp)add(r+d,c+dc);if(e&&e[0]===r+d&&e[1]===c+dc)add(r+d,c+dc);}}}
+  else if(p[1]==='N'){for(const[dr,dc]of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){const rr=r+dr,cc=c+dc;if(inB(rr,cc)&&cl(b[rr][cc])!==co)add(rr,cc);}}
+  else if(p[1]==='K'){for(const[dr,dc]of[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]){const rr=r+dr,cc=c+dc;if(inB(rr,cc)&&cl(b[rr][cc])!==co)add(rr,cc);}const row=co==='w'?7:0;if(r===row&&c===4&&!inCheck(co,b)){if(cs[co+'K']&&!b[row][5]&&!b[row][6]&&!attacked(row,5,opp,b)&&!attacked(row,6,opp,b))add(row,6);if(cs[co+'Q']&&!b[row][3]&&!b[row][2]&&!b[row][1]&&!attacked(row,3,opp,b)&&!attacked(row,2,opp,b))add(row,2);}}
+  else{const sl={R:[[1,0],[-1,0],[0,1],[0,-1]],B:[[1,1],[1,-1],[-1,1],[-1,-1]],Q:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]};for(const[dr,dc]of sl[p[1]]){let rr=r+dr,cc=c+dc;while(inB(rr,cc)){if(cl(b[rr][cc])===co)break;add(rr,cc);if(b[rr][cc])break;rr+=dr;cc+=dc;}}}
+  return mv.filter(([rr,cc])=>{const nb=b.map(row=>[...row]);if(p[1]==='P'&&e&&rr===e[0]&&cc===e[1])nb[r][cc]=null;nb[rr][cc]=nb[r][c];nb[r][c]=null;return!inCheck(co,nb);});
+}
+function sqName(r,c){return FILES[c]+(8-r);}
+function applyMove(r,c,rr,cc,promo){
+  const p=G[r][c],co=cl(p),cap=G[rr][cc];
+  history.push({G:G.map(row=>[...row]),turn,cast:{...cast},ep,capW:[...capW],capB:[...capB],lastMv,moveLog:[...moveLog]});
+  if(cap)(co==='w'?capB:capW).push(cap);
+  const nb=G.map(row=>[...row]),nc={...cast};let nep=null;
+  if(p[1]==='P'&&ep&&rr===ep[0]&&cc===ep[1]){const cr=co==='w'?rr+1:rr-1;(co==='w'?capB:capW).push(nb[cr][cc]);nb[cr][cc]=null;}
+  if(p[1]==='P'&&Math.abs(rr-r)===2)nep=[(r+rr)/2,cc];
+  if(p[1]==='K'){if(cc===6&&c===4){nb[rr][5]=co+'R';nb[rr][7]=null;}if(cc===2&&c===4){nb[rr][3]=co+'R';nb[rr][0]=null;}nc[co+'K']=false;nc[co+'Q']=false;}
+  if(p[1]==='R'){if(c===0)nc[co+'Q']=false;if(c===7)nc[co+'K']=false;}
+  const piece=promo||(p[1]==='P'&&(rr===0||rr===7)?co+'Q':p);
+  nb[rr][cc]=piece;nb[r][c]=null;
+  const moveStr=(co==='w'?'⬜':'⬛')+' '+(NAMES[p[1]]||p[1])+': '+sqName(r,c)+'→'+sqName(rr,cc)+(cap?' ×'+NAMES[cap[1]]:'');
+  moveLog.push(moveStr);
+  const ml=document.getElementById('move-list');
+  if(moveLog.length===1)ml.innerHTML='';
+  const div=document.createElement('div');div.className='move-item';div.textContent=moveStr;
+  ml.prepend(div);
+  G=nb;cast=nc;ep=nep;lastMv=[[r,c],[rr,cc]];
+  turn=co==='w'?'b':'w';sel=null;poss=[];
+  render();updateStatus();
+}
+function undoMove(){
+  if(!history.length)return;
+  const h=history.pop();
+  G=h.G;turn=h.turn;cast=h.cast;ep=h.ep;capW=h.capW;capB=h.capB;lastMv=h.lastMv;moveLog=h.moveLog;
+  sel=null;poss=[];
+  const ml=document.getElementById('move-list');
+  if(ml.firstChild)ml.removeChild(ml.firstChild);
+  if(moveLog.length===0)ml.innerHTML='<div class="move-item" style="color:#3a2a10;">कोई चाल नहीं</div>';
+  render();updateStatus();
+}
+function hasAny(color){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(cl(G[r][c])===color&&getMoves(r,c).length>0)return true;return false;}
+function updateStatus(){
+  const chk=inCheck(turn),any=hasAny(turn),name=turn==='w'?'White — सफेद':'Black — काला';
+  let msg;
+  if(!any)msg=chk?(turn==='w'?'Black — काला':'White — सफेद')+' जीता! Checkmate ♛':'Draw — बराबरी!';
+  else msg=name+" की बारी"+(chk?' ⚠ शह!':'');
+  document.getElementById('status-bar').textContent=msg;
+  const cw=capW.map(p=>UNI[p]).join(''),cb=capB.map(p=>UNI[p]).join('');
+  document.getElementById('captured-bar').textContent=(cb?'⬜ ने लिए: '+cb+'  ':'')+( cw?'⬛ ने लिए: '+cw:'');
+}
+function newGame(){initG();render();updateStatus();}
+function flipBoard(){flipped=!flipped;render();}
+function getBoardSize(){return Math.floor(Math.min(window.innerWidth-40,480));}
+const PR=0.055;
+function layout(){const N=getBoardSize();const PAD=Math.round(N*PR);const SQ=Math.floor((N-PAD*2)/8);return{N,PAD,SQ};}
+function fromDisp(dr,dc){return flipped?[7-dr,7-dc]:[dr,dc];}
+function setSize(){
+  const{N}=layout();
+  const scene=document.getElementById('scene');scene.style.width=N+'px';scene.style.height=N+'px';
+  ['cBg','cBoard','cPieces','cUI'].forEach(id=>{const cv=document.getElementById(id);cv.width=N;cv.height=N;cv.style.width=N+'px';cv.style.height=N+'px';});
+}
+function drawBg(){
+  const{N,PAD,SQ}=layout();const cv=document.getElementById('cBg'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,N,N);
+  ctx.fillStyle='#2e1505';ctx.beginPath();ctx.roundRect(0,0,N,N,6);ctx.fill();
+  ctx.strokeStyle='#6b3a12';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(1,1,N-2,N-2,5);ctx.stroke();
+  const fs=Math.max(9,Math.round(SQ*0.27));
+  ctx.font=`500 ${fs}px serif`;ctx.fillStyle='#c8a050';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<8;i++){
+    const rankNum=flipped?i+1:8-i;
+    ctx.fillText(rankNum,PAD/2,PAD+i*SQ+SQ/2);
+    ctx.fillText(rankNum,N-PAD/2,PAD+i*SQ+SQ/2);
+    const fileChar=flipped?FILES[7-i]:FILES[i];
+    ctx.fillText(fileChar.toUpperCase(),PAD+i*SQ+SQ/2,PAD/2);
+    ctx.fillText(fileChar.toUpperCase(),PAD+i*SQ+SQ/2,N-PAD/2);
+  }
+}
+function drawBoard(){
+  const{N,PAD,SQ}=layout();const cv=document.getElementById('cBoard'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,N,N);
+  for(let dr=0;dr<8;dr++){
+    for(let dc=0;dc<8;dc++){
+      const[r,c]=fromDisp(dr,dc);const isLight=(r+c)%2===0;
+      let fill=isLight?'#f0d0a0':'#9b6030';
+      if(lastMv&&((lastMv[0][0]===r&&lastMv[0][1]===c)||(lastMv[1][0]===r&&lastMv[1][1]===c)))fill=isLight?'#c8d840':'#8a9820';
+      if(sel&&sel[0]===r&&sel[1]===c)fill=isLight?'#f8f050':'#c8b818';
+      const kp=kPos(turn,G);
+      if(inCheck(turn)&&kp&&kp[0]===r&&kp[1]===c)fill='rgba(210,30,30,0.85)';
+      const x=PAD+dc*SQ,y=PAD+dr*SQ;
+      ctx.fillStyle=fill;ctx.fillRect(x,y,SQ,SQ);
+      if(isLight){ctx.fillStyle='rgba(255,255,255,0.07)';ctx.fillRect(x,y,SQ,4);}
+      const isPoss=poss.some(([rr,cc])=>rr===r&&cc===c);
+      if(isPoss){ctx.save();if(G[r][c]){ctx.strokeStyle='rgba(0,0,0,0.5)';ctx.lineWidth=Math.max(2,SQ*0.07);ctx.strokeRect(x+2,y+2,SQ-4,SQ-4);}else{ctx.fillStyle='rgba(0,0,0,0.28)';ctx.beginPath();ctx.arc(x+SQ/2,y+SQ/2,SQ*0.2,0,Math.PI*2);ctx.fill();}ctx.restore();}
+    }
+  }
+  ctx.strokeStyle='rgba(0,0,0,0.4)';ctx.lineWidth=1;ctx.strokeRect(PAD,PAD,SQ*8,SQ*8);
+}
+function drawPieces(){
+  const{N,PAD,SQ}=layout();const cv=document.getElementById('cPieces'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,N,N);
+  const fs=Math.round(SQ*0.74);ctx.font=`${fs}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let dr=0;dr<8;dr++){
+    for(let dc=0;dc<8;dc++){
+      const[r,c]=fromDisp(dr,dc);const p=G[r][c];if(!p)continue;
+      const x=PAD+dc*SQ+SQ/2,y=PAD+dr*SQ+SQ/2+SQ*0.03;const isW=p[0]==='w';
+      ctx.save();
+      ctx.shadowColor='rgba(0,0,0,0.75)';ctx.shadowBlur=SQ*0.12;ctx.shadowOffsetX=SQ*0.04;ctx.shadowOffsetY=SQ*0.07;
+      ctx.fillStyle=isW?'#fff8e8':'#0d0804';ctx.fillText(UNI[p],x,y);
+      ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+      if(isW){ctx.strokeStyle='rgba(100,60,10,0.6)';ctx.lineWidth=Math.max(0.5,SQ*0.02);ctx.strokeText(UNI[p],x,y);}
+      else{ctx.strokeStyle='rgba(255,200,80,0.25)';ctx.lineWidth=Math.max(0.5,SQ*0.015);ctx.strokeText(UNI[p],x,y);}
+      ctx.fillStyle=isW?'rgba(255,255,255,0.3)':'rgba(255,255,255,0.04)';
+      ctx.font=`${Math.round(fs*0.88)}px serif`;ctx.fillText(UNI[p],x-SQ*0.015,y-SQ*0.02);
+      ctx.restore();
+    }
+  }
+}
+function render(){setSize();drawBg();drawBoard();drawPieces();}
+const uiCv=document.getElementById('cUI');
+uiCv.style.cursor='pointer';
+uiCv.addEventListener('click',e=>{
+  const rect=uiCv.getBoundingClientRect();
+  const{N,PAD,SQ}=layout();
+  const mx=(e.clientX-rect.left)*(N/rect.width),my=(e.clientY-rect.top)*(N/rect.height);
+  const dc=Math.floor((mx-PAD)/SQ),dr=Math.floor((my-PAD)/SQ);
+  if(dc<0||dc>7||dr<0||dr>7)return;
+  const[r,c]=fromDisp(dr,dc);
+  if(sel){
+    const mv=poss.find(([rr,cc])=>rr===r&&cc===c);
+    if(mv){
+      const p=G[sel[0]][sel[1]];
+      if(p[1]==='P'&&(r===0||r===7)){showPromo(sel[0],sel[1],r,c);return;}
+      applyMove(sel[0],sel[1],r,c);return;
+    }
+    if(cl(G[r][c])===turn){sel=[r,c];poss=getMoves(r,c);updateHint(r,c);drawBoard();return;}
+    sel=null;poss=[];document.getElementById('hint-text').textContent='कोई मोहरा चुनें';drawBoard();return;
+  }
+  if(cl(G[r][c])===turn){sel=[r,c];poss=getMoves(r,c);updateHint(r,c);drawBoard();}
+});
+function updateHint(r,c){
+  const p=G[r][c];if(!p)return;
+  const name=NAMES[p[1]]||p[1];const col=p[0]==='w'?'सफेद':'काला';
+  const moves=getMoves(r,c);
+  document.getElementById('hint-text').textContent=col+' का '+name+' — '+moves.length+' चालें संभव';
+}
+function showPromo(r,c,rr,cc){
+  const co=turn,modal=document.getElementById('promo-overlay'),ch=document.getElementById('promo-choices');
+  ch.innerHTML='';
+  const fs=Math.max(28,Math.round(getBoardSize()*0.07));
+  ['Q','R','B','N'].forEach(t=>{
+    const sp=document.createElement('span');sp.className='pc';sp.style.fontSize=fs+'px';sp.textContent=UNI[co+t];
+    sp.onclick=()=>{modal.classList.remove('show');applyMove(r,c,rr,cc,co+t);};ch.appendChild(sp);
+  });
+  modal.classList.add('show');
+}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120);});
+initG();render();updateStatus();
+</script>
+</body>
+</html>
